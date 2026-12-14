@@ -119,7 +119,7 @@ get stock back byte-for-byte (Section 6).
 
 1. Make sure you're on stock EnGenius firmware and can reach its web interface.
 2. Download the **web-ui image for your SKU** and **`SHA256SUMS`** from the
-   [release](https://github.com/ParkWardRR/ews377apv3-openwrt/releases):
+   [release](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/releases):
 
    | Your firmware | Download this file | product_id |
    |---|---|---|
@@ -237,7 +237,7 @@ the downloaded images in its serving folder. Note your PC's IP.
 
 ### 4.3 Download + verify the image
 Grab **`…-squashfs-factory.ubi`** and **`SHA256SUMS`** from the
-[release](https://github.com/ParkWardRR/ews377apv3-openwrt/releases):
+[release](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/releases):
 ```
 sha256sum -c SHA256SUMS --ignore-missing   # must print: ...factory.ubi: OK
 ```
@@ -379,4 +379,4 @@ image must expose a config named **`config@hk07`** (the bootloader picks the con
 board name), and OpenWrt must be installed to **slot 0** (`0x1000000`). Both are baked
 into these images — you don't have to do anything. Full write-up:
 `PORT-STATUS-ews377ap-v3.md` on the
-[`openwrt-nss-edma`](https://github.com/ParkWardRR/openwrt-nss-edma) `ews377ap-v3` branch.
+[`openwrt-nss-edma`](https://github.com/ParkWardRR/openwrt-engenius-nss-edma) `ews377ap-v3` branch.

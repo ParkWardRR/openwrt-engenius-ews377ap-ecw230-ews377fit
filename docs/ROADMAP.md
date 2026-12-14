@@ -32,7 +32,7 @@ and the real upstream WAX218 build:
 | All three EnGenius SKUs' own stock kernel images contain **`config@hk07` / `fdt@hk07`** | Decoded `EWS377APv3-v3.9.3.2_c1.9.51.bin`, `Cloud6_4x4_ECW230v3_firmware_v1.8.114-1.bin`, `ews377-fit-1.1.30-13.bin` — each carries `config@hk07`/`fdt@hk07` in its kernel FIT (ECW230v3 and EWS377-FIT ship it inside a larger multi-board QSDK bundle covering many `hk0X` reference designs; EnGenius builds one shared kernel per SDK release and each device auto-selects its own config) |
 | WAX218's official `bootipq` needs the FIT config named after the board (`config@hk07`) — mainline sets this via `DEVICE_DTS_CONFIG` | Upstream commit [`7801161c`](https://github.com/openwrt/openwrt/commit/7801161c4bb2413817b3dfd01695050e2da27bf3); reproduced independently on our EWS377AP v3 hardware |
 | Each SKU is differentiated **only by its Senao/capwap firmware header**, not by different silicon | vendor `0x0101` shared by all; `product_id` EWS377AP v3=`0x011a`(282), ECW230v3=`0x011c`(284), EWS377-FIT=`0x012c`(300); capwap `model` field = `"EWS377APv3"` / `"ECW230v3"` / `"EWS377-FIT"` respectively |
-| The stock web updater (`upload.cgi`) validates **that header** before flashing — this is *why* Pelegrún's cross-flash tool works by re-heading exactly this field | see [`pelegrun-ap-hk07-firmware-tools`](https://github.com/ParkWardRR/pelegrun-ap-hk07-firmware-tools) |
+| The stock web updater (`upload.cgi`) validates **that header** before flashing — this is *why* Pelegrún's cross-flash tool works by re-heading exactly this field | see [`pelegrun-ap-hk07-firmware-tools`](https://github.com/ParkWardRR/pelegrun-engenius-ews377-ecw230-firmware-tools) |
 | `upload.cgi` checks the uploaded image's `product_id` against the **running firmware's own identity**, not a request contract or signature — re-heading to match unblocks the full upload → stage → flash-trigger HTTP flow | 2026-09-07 hardware test; see [`reference/method-b-findings.md`](../reference/method-b-findings.md) |
 | Full persistence via that HTTP flow is **not yet confirmed on any tested unit** — the one available unit hangs on a reproducible, unit-specific bad NAND block in its spare slot, independent of image format | Same findings doc; tracked as a community-validation item, §4 |
 
@@ -52,7 +52,7 @@ sysupgrade behavior across units — those are separate, still-open items (§4).
    `0x1000000`) — matches both WAX218 and the OEM's own installer.
 3. **Same web-artifact construction.** `web-ui-factory.fit` = a kernel-only UBI built
    from the **initramfs** image via `ubinize-kernel | qsdk-ipq-factory-nand` — already
-   done for EWS377AP v3 ([`v0.2`](https://github.com/ParkWardRR/ews377apv3-openwrt/releases/tag/v0.2),
+   done for EWS377AP v3 ([`v0.2`](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/releases/tag/v0.2),
    verified structurally identical to the real upstream artifact). This is the one part
    that's **shared across all three SKUs** — see §3.
 4. **Same no-UART install method.** SSH + `ubiformat`, mirroring WAX218's documented
@@ -181,7 +181,7 @@ must state which row an artifact is, not just link the file.
       the resulting boot has not yet persisted on the one unit available, due to a
       unit-specific bad NAND block, not the mechanism or image. Needs a different unit
       to isolate unit-specific hardware from anything systemic. Tracked publicly —
-      **open, community help wanted**: [issue #1](https://github.com/ParkWardRR/ews377apv3-openwrt/issues/1).
+      **open, community help wanted**: [issue #1](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues/1).
 - [ ] Hardware-test SSH + `ubiformat` (already documented) on at least one unit before
       calling it proven — currently mirrored from WAX218 but untested on any EnGenius SKU.
       **Still open — needs hardware.** Note: ECW230v3 cloud firmware is confirmed to have
@@ -233,7 +233,7 @@ hasn't yet persisted on the one unit available — a reproducible bad NAND block
 unit's spare slot, confirmed independent of image format. What's left is **not**
 reverse-engineering, it's **community validation**: someone with a second unit
 re-heading the current release image and confirming (or refuting) a clean, persistent
-boot. Tracked as [issue #1](https://github.com/ParkWardRR/ews377apv3-openwrt/issues/1).
+boot. Tracked as [issue #1](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues/1).
 
 **Phase 3 — Extend the device recipe: shared base DTS, one profile per SKU.** §4
 confirmed the DTS *properties* are identical across all three, so this is recipe-only —
@@ -380,7 +380,7 @@ The unit was a hardware/bootloader variant we had not seen. Full evidence:
    raw dump; redact logs.
 7. **ECW230v3 is the real unknown:** stock FIT default is `config@hk08` (image now carries both configs) and its
    `rootfs`/`rootfs_1` labels are reversed (check `/proc/mtd` before choosing the slot).
-8. **Tool assumptions to re-check** in the companion [Pelegrún](https://github.com/ParkWardRR/pelegrun-ap-hk07-firmware-tools)
+8. **Tool assumptions to re-check** in the companion [Pelegrún](https://github.com/ParkWardRR/pelegrun-engenius-ews377-ecw230-firmware-tools)
    toolkit: its env completeness gate rejects this working FIT env (no `rootfsname`), mtd *indices* shift because
    of the extra `cert`/`userconfig`/`crashdump` partitions (ART is `mtd12`, not `mtd11`), and `quarry inspect`
    cannot read the XOR-encrypted OpenWrt-built `senao-factory.bin` header. Issues filed there.
@@ -405,9 +405,9 @@ The project now has a [community landscape map](community-landscape.md) document
 where this effort sits relative to other IPQ807x OpenWrt work, forum threads, and
 related projects. Key relationships:
 
-- **[openwrt-nss-edma](https://github.com/ParkWardRR/openwrt-nss-edma)** — the build
+- **[openwrt-nss-edma](https://github.com/ParkWardRR/openwrt-engenius-nss-edma)** — the build
   tree (OpenWrt fork with NSS hardware offload)
-- **[pelegrun-ap-hk07-firmware-tools](https://github.com/ParkWardRR/pelegrun-ap-hk07-firmware-tools)** —
+- **[pelegrun-ap-hk07-firmware-tools](https://github.com/ParkWardRR/pelegrun-engenius-ews377-ecw230-firmware-tools)** —
   cross-flash toolkit (SKU conversion, serial provisioning)
 - **[engenius-field-guide](https://github.com/ParkWardRR/engenius-field-guide)** —
   EnGenius/Senao hardware field guide

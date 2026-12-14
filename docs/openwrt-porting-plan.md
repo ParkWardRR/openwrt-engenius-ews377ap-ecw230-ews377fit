@@ -9,7 +9,7 @@ EWS377AP v3. The board is brought up first, then NSS acceleration is enabled and
 the same port. Ordered so the **go/no-go decision (secure boot)** and the **non-destructive proof
 (TFTP initramfs)** come before anything writes to flash.
 
-Working tree: fork `ParkWardRR/openwrt-nss-edma`, branch `ews377ap-v3`. The OEM stock firmware is kept
+Working tree: fork `ParkWardRR/openwrt-engenius-nss-edma`, branch `ews377ap-v3`. The OEM stock firmware is kept
 only as the throughput **baseline to measure against** — it is not a build target.
 
 Bring-up (Phases 0–6) gets the board booting/calibrating on the NSS-EDMA tree; Phase 7 turns on and

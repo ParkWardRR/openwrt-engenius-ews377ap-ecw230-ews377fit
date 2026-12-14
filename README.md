@@ -4,16 +4,16 @@
 
 **Full hardware-accelerated OpenWrt on EnGenius `ap-hk07` Wi-Fi 6 access points**
 
-[![Release](https://img.shields.io/github/v/release/ParkWardRR/ews377apv3-openwrt?label=firmware&color=success)](https://github.com/ParkWardRR/ews377apv3-openwrt/releases)
+[![Release](https://img.shields.io/github/v/release/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit?label=firmware&color=success)](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/releases)
 [![License: Blue Oak 1.0.0](https://img.shields.io/badge/license-Blue_Oak_1.0.0-0a7bbb.svg)](LICENSE)
 [![Status: Alpha](https://img.shields.io/badge/status-alpha-orange.svg)](#status)
 [![Hardware Tested](https://img.shields.io/badge/hardware_tested-EWS377AP_v3-brightgreen.svg)](#supported-models)
 [![NSS Offload](https://img.shields.io/badge/NSS-hardware_offload-blueviolet.svg)](#what-you-get)
-[![Kernel](https://img.shields.io/badge/kernel-6.18-informational.svg)](https://github.com/ParkWardRR/openwrt-nss-edma)
+[![Kernel](https://img.shields.io/badge/kernel-6.18-informational.svg)](https://github.com/ParkWardRR/openwrt-engenius-nss-edma)
 [![SoC](https://img.shields.io/badge/SoC-IPQ8072A-lightgrey.svg)](#hardware-at-a-glance)
 [![WiFi](https://img.shields.io/badge/WiFi_6-4x4_AX3600-blue.svg)](#hardware-at-a-glance)
 [![Ethernet](https://img.shields.io/badge/uplink-2.5_GbE-green.svg)](#hardware-at-a-glance)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/ParkWardRR/ews377apv3-openwrt/issues)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues)
 [![Help Wanted](https://img.shields.io/badge/testers-wanted!-ff69b4.svg)](#help-wanted)
 
 <br/>
@@ -22,7 +22,7 @@
 
 <br/>
 
-**[Install Guide](docs/install-and-restore.md)** · **[Downloads](https://github.com/ParkWardRR/ews377apv3-openwrt/releases)** · **[Roadmap](docs/ROADMAP.md)** · **[ELI5 Guide](docs/wiki/ELI5-Guide.md)** · **[FAQ](docs/wiki/FAQ.md)** · **[Report Issue](https://github.com/ParkWardRR/ews377apv3-openwrt/issues/new)**
+**[Install Guide](docs/install-and-restore.md)** · **[Downloads](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/releases)** · **[Roadmap](docs/ROADMAP.md)** · **[ELI5 Guide](docs/wiki/ELI5-Guide.md)** · **[FAQ](docs/wiki/FAQ.md)** · **[Report Issue](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues/new)**
 
 </div>
 
@@ -42,7 +42,7 @@ This is an **alpha release**. We are soliciting feedback and hardware testing fr
 - **2.5 GbE uplink** — QCA8081 PHY, link speeds up to 2500 Mbps
 - **Persistent install** — boots from NAND, survives reboots, supports sysupgrade
 - **Back-to-stock** — documented restore path to OEM firmware
-- **Cross-flash tools** — [Pelegrún](https://github.com/ParkWardRR/pelegrun-ap-hk07-firmware-tools) handles SKU conversion (EWS ↔ ECW ↔ FIT) over the network, no UART needed
+- **Cross-flash tools** — [Pelegrún](https://github.com/ParkWardRR/pelegrun-engenius-ews377-ecw230-firmware-tools) handles SKU conversion (EWS ↔ ECW ↔ FIT) over the network, no UART needed
 
 ## Status
 
@@ -81,9 +81,14 @@ order the way the dates do:
 | where | newest | tree | status for the three models above |
 |---|---|---|---|
 | **this repo's releases** | `v0.5.1` (Oct 2026) | the `ap-hk07` line this repo documents | EWS377AP v3 and EWS377-FIT **hardware-proven** |
-| [openwrt-engenius-nss-edma](https://github.com/ParkWardRR/openwrt-engenius-nss-edma/releases) | `v0.4.0` (Nov 2026) | newer: kernel 6.18 + the working NSS runtime, added for the ECW336 | **built but never booted** — untested candidates |
+| [openwrt-engenius-nss-edma](https://github.com/ParkWardRR/openwrt-engenius-nss-edma/releases) | `v0.4.1` (Dec 2026) | newer: kernel 6.18 + the working NSS runtime, added for the ECW336 | **built but never booted** — untested candidates |
 
-`v0.4.0` there is *newer* than `v0.5.1` here despite the lower number, and its
+Every tag there is cut from its `engenius-ipq807x` branch; the AP-HK07 port
+this repo documents lives on its `ews377ap-v3` and `nss-edma-rework` branches,
+which is why that repo's board table can say "validated" while its own
+downloads say "UNTESTED candidate". Its README now spells this out.
+
+`v0.4.1` there is *newer* than `v0.5.1` here despite the lower number, and its
 ap-hk07 images have never been run on real hardware — only the ECW336 in that
 release is verified. For a build that has been on an actual EWS377AP v3 or
 EWS377-FIT, take this repo's `v0.5.1`. If you test the newer tree, say so when
@@ -92,7 +97,7 @@ about.
 
 ## Downloads
 
-Firmware images + `SHA256SUMS`: **[Releases](https://github.com/ParkWardRR/ews377apv3-openwrt/releases)** — firmware `v0.5` (per-SKU images for all three models; EWS377-FIT hardware-tested), TUI `v0.3`.
+Firmware images + `SHA256SUMS`: **[Releases](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/releases)** — firmware `v0.5` (per-SKU images for all three models; EWS377-FIT hardware-tested), TUI `v0.3`.
 
 | File | Purpose | Status |
 |---|---|---|
@@ -121,7 +126,7 @@ the initramfs image.
 
 ### Web upload status
 
-The OEM web upload mechanism (`upload.cgi`) works — it accepts, stages, and flashes a correctly-headed image. The earlier "rejects everything" finding was a `product_id` mismatch, not a protocol issue. However, persistence has not been confirmed: the one test unit has a bad NAND block in the spare slot. **If you have a second unit, [we need your help](https://github.com/ParkWardRR/ews377apv3-openwrt/issues/1).**
+The OEM web upload mechanism (`upload.cgi`) works — it accepts, stages, and flashes a correctly-headed image. The earlier "rejects everything" finding was a `product_id` mismatch, not a protocol issue. However, persistence has not been confirmed: the one test unit has a bad NAND block in the spare slot. **If you have a second unit, [we need your help](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues/1).**
 
 Full writeup: [`reference/method-b-findings.md`](reference/method-b-findings.md).
 
@@ -163,7 +168,7 @@ Stock `qualcommax`/`ipq807x` OpenWrt needed exactly two board-specific adjustmen
 
 These three models are the same board with different firmware headers. To migrate between management modes (EWS → FIT, Cloud → standalone, etc.) or to install OpenWrt without UART:
 
-**[Pelegrún](https://github.com/ParkWardRR/pelegrun-ap-hk07-firmware-tools)** — a no-brick toolkit (Rust + Go) that handles firmware re-heading, serial provisioning, and bootloader safety. Network-only, no UART needed. Includes a guided TUI.
+**[Pelegrún](https://github.com/ParkWardRR/pelegrun-engenius-ews377-ecw230-firmware-tools)** — a no-brick toolkit (Rust + Go) that handles firmware re-heading, serial provisioning, and bootloader safety. Network-only, no UART needed. Includes a guided TUI.
 
 For background on EnGenius controllers and firmware formats: **[EnGenius Field Guide](https://github.com/ParkWardRR/engenius-field-guide)**.
 
@@ -185,12 +190,12 @@ This is an alpha release. We need community testing to move forward. Here is wha
 
 | What | Who | How to report |
 |---|---|---|
-| **Flash an ECW230v3** (post `/proc/mtd`, `printenv` and the u-boot banner *before* flashing — see the [ECW230v3 notes](docs/hardware-variants.md#ecw230v3-notes)) or a second EWS377-FIT and report boot/Wi-Fi/Ethernet results | Anyone with one of these APs | [Open an issue](https://github.com/ParkWardRR/ews377apv3-openwrt/issues/new) |
-| **Test web-upload persistence** on a second EWS377AP v3 unit | EWS377AP v3 owner | [Issue #1](https://github.com/ParkWardRR/ews377apv3-openwrt/issues/1) |
-| **SSH + `ubiformat` install** (no UART) on any of the three models | Anyone comfortable with SSH | [Open an issue](https://github.com/ParkWardRR/ews377apv3-openwrt/issues/new) |
-| **NSS throughput numbers** under real load (iperf3, SQM) | Anyone running this firmware | [Open an issue](https://github.com/ParkWardRR/ews377apv3-openwrt/issues/new) |
-| **2.5 GbE speed validation** with a 2.5G switch partner | Anyone with 2.5G infrastructure | [Open an issue](https://github.com/ParkWardRR/ews377apv3-openwrt/issues/new) |
-| **Bug reports, install issues, unclear docs** | Everyone | [Open an issue](https://github.com/ParkWardRR/ews377apv3-openwrt/issues/new) |
+| **Flash an ECW230v3** (post `/proc/mtd`, `printenv` and the u-boot banner *before* flashing — see the [ECW230v3 notes](docs/hardware-variants.md#ecw230v3-notes)) or a second EWS377-FIT and report boot/Wi-Fi/Ethernet results | Anyone with one of these APs | [Open an issue](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues/new) |
+| **Test web-upload persistence** on a second EWS377AP v3 unit | EWS377AP v3 owner | [Issue #1](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues/1) |
+| **SSH + `ubiformat` install** (no UART) on any of the three models | Anyone comfortable with SSH | [Open an issue](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues/new) |
+| **NSS throughput numbers** under real load (iperf3, SQM) | Anyone running this firmware | [Open an issue](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues/new) |
+| **2.5 GbE speed validation** with a 2.5G switch partner | Anyone with 2.5G infrastructure | [Open an issue](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues/new) |
+| **Bug reports, install issues, unclear docs** | Everyone | [Open an issue](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues/new) |
 
 When reporting, include: model, firmware version, install method used, `ubus call system board` output, and a description of what happened vs. what you expected.
 
@@ -267,8 +272,8 @@ Tested 2026-10-06 on real hardware — [full report](docs/ews377-fit-hardware-va
 
 | Project | Purpose |
 |---|---|
-| **[openwrt-nss-edma](https://github.com/ParkWardRR/openwrt-nss-edma)** | OpenWrt fork with NSS hardware offload — the build tree |
-| **[pelegrun-ap-hk07-firmware-tools](https://github.com/ParkWardRR/pelegrun-ap-hk07-firmware-tools)** | Cross-flash toolkit — SKU conversion, serial provisioning, no UART |
+| **[openwrt-nss-edma](https://github.com/ParkWardRR/openwrt-engenius-nss-edma)** | OpenWrt fork with NSS hardware offload — the build tree |
+| **[pelegrun-ap-hk07-firmware-tools](https://github.com/ParkWardRR/pelegrun-engenius-ews377-ecw230-firmware-tools)** | Cross-flash toolkit — SKU conversion, serial provisioning, no UART |
 | **[engenius-field-guide](https://github.com/ParkWardRR/engenius-field-guide)** | EnGenius/Senao hardware field guide — controllers, firmware format, cross-flashing |
 
 ## Safety & recovery

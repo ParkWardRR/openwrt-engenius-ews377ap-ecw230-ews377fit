@@ -69,7 +69,7 @@ The full step-by-step guide is at **[docs/install-and-restore.md](https://github
 
 ## What about the cross-flash tool?
 
-If your AP is an ECW230v3 (cloud) or EWS377-FIT (standalone) and you want to install OpenWrt, or if you want to switch between management modes, there is a companion tool called **[Pelegrún](https://github.com/ParkWardRR/pelegrun-ap-hk07-firmware-tools)**. It handles the firmware header conversion over the network — no serial cable needed for that part.
+If your AP is an ECW230v3 (cloud) or EWS377-FIT (standalone) and you want to install OpenWrt, or if you want to switch between management modes, there is a companion tool called **[Pelegrún](https://github.com/ParkWardRR/pelegrun-engenius-ews377-ecw230-firmware-tools)**. It handles the firmware header conversion over the network — no serial cable needed for that part.
 
 ## What is NSS / hardware offload?
 

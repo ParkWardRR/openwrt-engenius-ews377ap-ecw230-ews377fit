@@ -18,7 +18,7 @@ port. Last updated 2026-10-06.
 |---|---|---|
 | **qosmio** ([qosmio/openwrt-ipq](https://github.com/qosmio/openwrt-ipq)) | The original and most widely used NSS fork. 494 stars, 152 forks. Maintains NSS firmware packaging, the `nss-packages` feed, and prebuilt images via the Qualcommax_NSS_Builder CI. Branches: `main-nss` (kernel 6.12, unstable) and `24.10-nss` (kernel 6.6, stable). Covers IPQ807x and IPQ60xx. | [OpenWrt forum: Qualcommax NSS Build](https://forum.openwrt.org/t/qualcommax-nss-build), [GitHub Discussions](https://github.com/qosmio/openwrt-ipq/discussions) |
 | **JuliusBairaktaris** ([JuliusBairaktaris/openwrt-nss-edma](https://github.com/JuliusBairaktaris/openwrt-nss-edma)) | A newer NSS fork (52 stars, 15 forks) that takes a different approach: runs NSS firmware on top of the **upstream** `qca_edma`/`qca_ppe` drivers (kernel 6.18) instead of the legacy out-of-tree `qca-nss-dp`/`qca-ssdk`. This is the tree our EWS377AP v3 port is based on. Branch: `nss-edma-rework`. Covers IPQ807x and IPQ60xx. Offloads: NAT, PPPoE, SQM, bridge, ath11k Wi-Fi. | [Wiki](https://github.com/JuliusBairaktaris/openwrt-nss-edma/wiki), [nss-packages feed](https://github.com/JuliusBairaktaris/nss-packages) (branch `edma-nss`) |
-| **ParkWardRR** ([ews377apv3-openwrt](https://github.com/ParkWardRR/ews377apv3-openwrt)) | **This project.** Fork of the JuliusBairaktaris NSS-EDMA tree with the EWS377AP v3 / ECW230v3 / EWS377-FIT port on branch `ews377ap-v3`. Also maintains the [engenius-field-guide](https://github.com/ParkWardRR/engenius-field-guide) and [pelegrun firmware tools](https://github.com/ParkWardRR/pelegrun-engenius-ews377-ecw230-firmware-tools). | This repo, [GitHub Issues](https://github.com/ParkWardRR/ews377apv3-openwrt/issues) |
+| **ParkWardRR** ([ews377apv3-openwrt](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit)) | **This project.** Fork of the JuliusBairaktaris NSS-EDMA tree with the EWS377AP v3 / ECW230v3 / EWS377-FIT port on branch `ews377ap-v3`. Also maintains the [engenius-field-guide](https://github.com/ParkWardRR/engenius-field-guide) and [pelegrun firmware tools](https://github.com/ParkWardRR/pelegrun-engenius-ews377-ecw230-firmware-tools). | This repo, [GitHub Issues](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues) |
 
 ### EnGenius/Senao community
 
@@ -77,7 +77,7 @@ upstream openwrt/openwrt main
   └─ qca_edma + qca_ppe drivers (Ansuel's upstream work)
        ├─ mainline qualcommax (no NSS) ← stock OpenWrt
        └─ JuliusBairaktaris/openwrt-nss-edma (NSS on upstream drivers) ← THIS PROJECT'S BASE
-            └─ ParkWardRR/openwrt-nss-edma (ews377ap-v3 branch)
+            └─ ParkWardRR/openwrt-engenius-nss-edma (ews377ap-v3 branch)
                  └─ EWS377AP v3 / ECW230v3 / EWS377-FIT port
 
 qosmio/openwrt-ipq (legacy NSS-DP/SSDK) ← separate tree, most users
@@ -177,7 +177,7 @@ web GUI. See [pelegrun firmware tools](https://github.com/ParkWardRR/pelegrun-en
 | **OpenWrt IRC: `#openwrt`** | OFTC network | General support. |
 | **OpenWrt IRC: `#openwrt-devel`** | OFTC network | Development discussion. |
 | **OpenWrt Mailing List** | `lists.openwrt.org/mailman/listinfo/openwrt-devel` | Patches, code review, upstreaming discussion. |
-| **GitHub Issues: this repo** | [ews377apv3-openwrt/issues](https://github.com/ParkWardRR/ews377apv3-openwrt/issues) | Project-specific: Method B persistence validation, community hardware testing. |
+| **GitHub Issues: this repo** | [ews377apv3-openwrt/issues](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues) | Project-specific: Method B persistence validation, community hardware testing. |
 
 ## 7. The upstreaming path
 
@@ -211,7 +211,7 @@ a community fork feature until/unless the upstream driver situation changes.
 
 | Want to... | Do this |
 |---|---|
-| **Test on a second unit** (Method B persistence) | See [issue #1](https://github.com/ParkWardRR/ews377apv3-openwrt/issues/1) — re-head a release image with `quarry rehead`, upload via OEM web GUI, report whether it boots persistently. |
+| **Test on a second unit** (Method B persistence) | See [issue #1](https://github.com/ParkWardRR/openwrt-engenius-ews377ap-ecw230-ews377fit/issues/1) — re-head a release image with `quarry rehead`, upload via OEM web GUI, report whether it boots persistently. |
 | **Test SSH install on ECW230v3** | ECW230v3 cloud firmware has root SSH on port 8822. The `ubiformat` install method is documented but untested on ECW230v3 hardware. See [install-and-restore.md](install-and-restore.md). |
 | **Port another EnGenius IPQ807x device** | Check if it's `ap-hk07` (same board = trivial) or a different reference design (needs its own DTS). The engenius-field-guide has [model equivalence](https://github.com/ParkWardRR/engenius-field-guide/blob/main/model-equivalence.md) data. |
 | **Contribute to NSS offload** | The JuliusBairaktaris fork accepts PRs. qosmio's fork has the larger user base. Both need IPQ60xx testers. |

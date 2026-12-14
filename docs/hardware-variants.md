@@ -46,7 +46,7 @@ agree; mixing them does not:
 ## ECW230v3 notes
 
 No ECW230v3 unit has been tested. Known differences from the other two SKUs, from the stock firmware analysis
-([`sibling-sku-firmware-analysis.md`](https://github.com/ParkWardRR/openwrt-nss-edma/blob/ews377ap-v3/ews377ap-v3-port/sibling-sku-firmware-analysis.md)):
+([`sibling-sku-firmware-analysis.md`](https://github.com/ParkWardRR/openwrt-engenius-nss-edma/blob/ews377ap-v3/ews377ap-v3-port/sibling-sku-firmware-analysis.md)):
 
 - Stock kernel is 5.4.213 (newer SDK) and its FIT's **default configuration is `config@hk08`**, not `config@hk07`.
   The ECW230v3 image therefore carries **both** `config@hk07` and `config@hk08` (same kernel and DTB) so either

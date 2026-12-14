@@ -53,7 +53,7 @@ Units adopted by a controller may have SSH disabled. You may need to un-adopt th
 
 ### What is the cross-flash tool (Pelegrún)?
 
-[Pelegrún](https://github.com/ParkWardRR/pelegrun-ap-hk07-firmware-tools) is a companion toolkit that handles converting between the three EnGenius management modes (EWS ↔ Cloud ↔ FIT) by rewriting the firmware header. It also handles serial number provisioning and bootloader safety. Useful if you bought an ECW230v3 but want to run it standalone, or vice versa.
+[Pelegrún](https://github.com/ParkWardRR/pelegrun-engenius-ews377-ecw230-firmware-tools) is a companion toolkit that handles converting between the three EnGenius management modes (EWS ↔ Cloud ↔ FIT) by rewriting the firmware header. It also handles serial number provisioning and bootloader safety. Useful if you bought an ECW230v3 but want to run it standalone, or vice versa.
 
 ## Technical
 
@@ -63,7 +63,7 @@ The IPQ8072A has a dedicated networking processor (NSS) that handles packet forw
 
 ### What kernel version?
 
-Linux 6.18. This is an NSS-EDMA fork — see [openwrt-nss-edma](https://github.com/ParkWardRR/openwrt-nss-edma).
+Linux 6.18. This is an NSS-EDMA fork — see [openwrt-nss-edma](https://github.com/ParkWardRR/openwrt-engenius-nss-edma).
 
 ### Is this mainline OpenWrt?
 
